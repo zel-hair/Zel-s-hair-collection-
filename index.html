@@ -1,595 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Explore wigs, hair bundles, braiding extensions, appointments and wholesale with Zel's Hair Collection.">
-    <title>Zel's Hair Collection | Hair for Your Next Look</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Explore wigs, hair bundles, braiding extensions, appointments and wholesale with Zel's Hair Collection.">
+<title>Zel's Hair Collection | Hair for Your Next Look</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<!-- Main Header -->
-    <header class="site-header">
 
-        <!-- Hamburger Menu -->
-        <button class="header-icon menu-button"
-                type="button"
-                aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 7H21"></path>
-                <path d="M3 12H21"></path>
-                <path d="M3 17H21"></path>
-            </svg>
-
-        </button>
-
-        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-            <a href="#shop">Shop</a>
-            <a href="#wholesale">Wholesale</a>
-            <a href="#appointments">Appointments</a>
-            <a href="contact-delivery.html">Delivery</a>
-            <a href="#gallery">Gallery</a>
-            <a href="help.html">Help</a>
-            <a href="#reviews">Reviews</a>
-        </nav>
-
-        <!-- Brand Wordmark -->
-        <a href="index.html" class="brand-name" aria-label="Zel's Hair Collection home">
-            <span class="brand-main">ZEL'S</span>
-            <span class="brand-sub">HAIR COLLECTION</span>
-        </a>
-
-        <!-- Header Actions -->
-        <div class="header-actions">
-
-            <!-- Search -->
-<button class="header-icon search-button" id="homeSearchToggle"
-        type="button" aria-label="Search products"
-        aria-expanded="false" aria-controls="homeSearchPanel">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10.8" cy="10.8" r="7"></circle>
-        <path d="M16 16L21 21"></path>
-    </svg>
+<header class="site-header">
+<button class="header-icon menu-button" type="button" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 7H21"></path>
+<path d="M3 12H21"></path>
+<path d="M3 17H21"></path>
+</svg>
 </button>
 
-<!-- Shopping Cart -->
-<button class="header-icon cart-button" type="button"
-        data-cart-open aria-label="Open shopping cart">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 8H19L20 21H4L5 8Z"></path>
-        <path d="M9 9V6A3 3 0 0 1 15 6V9"></path>
-    </svg>
-    <span class="shop-cart-count" data-cart-count>0</span>
+<nav class="main-nav" id="mainNav" aria-label="Main navigation">
+<a href="#shop">Shop</a>
+<a href="#wholesale">Wholesale</a>
+<a href="#appointments">Appointments</a>
+<a href="contact-delivery.html">Delivery</a>
+<a href="#gallery">Gallery</a>
+<a href="help.html">Help</a>
+<a href="#reviews">Reviews</a>
+</nav>
+
+<a href="index.html" class="brand-name" aria-label="Zel's Hair Collection home">
+<span class="brand-main">ZEL'S</span>
+<span class="brand-sub">HAIR COLLECTION</span>
+</a>
+
+<div class="header-actions">
+<button class="header-icon search-button" id="homeSearchToggle" type="button" aria-label="Search products" aria-expanded="false" aria-controls="homeSearchPanel">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="10.8" cy="10.8" r="7"></circle>
+<path d="M16 16L21 21"></path>
+</svg>
 </button>
-            </a>
 
-        </div>
+<button class="header-icon cart-button" type="button" data-cart-open aria-label="Open shopping cart">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 8H19L20 21H4L5 8Z"></path>
+<path d="M9 9V6A3 3 0 0 1 15 6V9"></path>
+</svg>
+<span class="shop-cart-count" data-cart-count>0</span>
+</button>
+</div>
+</header>
 
-    </header>
-    <!-- HOMEPAGE PRODUCT SEARCH -->
-<section class="shop-search-panel home-search-panel"
-         id="homeSearchPanel" hidden>
-    <label for="homeSearchInput">Search the collection</label>
-    <div class="shop-search-field">
-        <input id="homeSearchInput" type="search"
-               placeholder="Try body wave, wigs, braiding hair..."
-               autocomplete="off">
-        <button id="homeSearchSubmit" type="button">SEARCH</button>
-    </div>
+<section class="shop-search-panel home-search-panel" id="homeSearchPanel" hidden>
+<label for="homeSearchInput">Search the collection</label>
+<form class="shop-search-field" id="homeSearchForm" role="search">
+<input id="homeSearchInput" type="search" placeholder="Try body wave, wigs, braiding hair..." autocomplete="off">
+<button id="homeSearchSubmit" type="submit">SEARCH</button>
+</form>
+<p class="home-search-feedback" id="homeSearchFeedback" aria-live="polite"></p>
 </section>
-
-<!-- HERO SECTION -->
 
 <main>
+<section class="hero" aria-labelledby="heroTitle">
+<img src="IMG_4632.jpeg" alt="Four hair looks from Zel's Hair Collection, showing sleek straight and flowing wave textures" class="hero-image" fetchpriority="high">
+<div class="hero-overlay" aria-hidden="true"></div>
 
-    <section class="hero" aria-labelledby="heroTitle">
-        <img
-            src="IMG_4632.jpeg"
-            alt="Four hair looks from Zel's Hair Collection, showing sleek straight and flowing wave textures"
-            class="hero-image"
-            fetchpriority="high"
-        >
+<div class="hero-content">
+<p class="hero-eyebrow">ZEL'S HAIR COLLECTION</p>
+<h1 class="hero-heading" id="heroTitle">Find hair to complete your next look.</h1>
+<p class="hero-description">Explore our hair collection or find out more about our appointment services.</p>
 
-        <div class="hero-overlay" aria-hidden="true"></div>
-
-        <div class="hero-content">
-            <p class="hero-eyebrow">ZEL'S HAIR COLLECTION</p>
-            <h1 class="hero-heading" id="heroTitle">Find hair to complete your next look.</h1>
-            <p class="hero-description">
-                Explore our hair collection or find out more about
-                our appointment services.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="shop.html" class="hero-btn shop-btn">SHOP HAIR</a>
-                <a href="appointments.html" class="hero-btn appointment-btn">BOOK AN APPOINTMENT</a>
-            </div>
-        </div>
-    </section>
-
+<div class="hero-buttons">
+<a href="shop.html" class="hero-btn shop-btn">SHOP HAIR</a>
+<a href="appointments.html" class="hero-btn appointment-btn">BOOK AN APPOINTMENT</a>
+</div>
+</div>
+</section>
 </main>
+
 <section class="shop-categories" id="shop" aria-labelledby="shopTitle">
-    <div class="category-intro scroll-reveal">
-        <span>THE COLLECTION</span>
-        <h2 id="shopTitle">Find your next <em>look.</em></h2>
-        <p>Explore wigs, bundles and braiding extensions.</p>
-    </div>
-
-    <div class="category-grid">
-        <article class="category-card scroll-reveal" id="wigs">
-            <a class="category-card-image" href="shop.html#wigs" aria-label="Explore wigs">
-                <img src="IMG_4551.jpeg" alt="Wigs collection" loading="lazy">
-            </a>
-            <div class="category-card-info">
-                <span class="category-number">01 / WIGS</span>
-                <h3>Wigs</h3>
-                <p>Styles for the looks you love.</p>
-                <a href="shop.html#wigs" class="category-link">EXPLORE WIGS</a>
-            </div>
-        </article>
-
-        <article class="category-card scroll-reveal" id="bundles">
-            <a class="category-card-image" href="shop.html#bundles" aria-label="Explore hair bundles">
-                <img src="IMG_4550.jpeg" alt="Hair bundles collection" loading="lazy">
-            </a>
-            <div class="category-card-info">
-                <span class="category-number">02 / BUNDLES</span>
-                <h3>Hair Bundles</h3>
-                <p>Textures to complement your next style.</p>
-                <a href="shop.html#bundles" class="category-link">EXPLORE BUNDLES</a>
-            </div>
-        </article>
-
-        <article class="category-card scroll-reveal" id="braiding">
-            <a class="category-card-image" href="shop.html#braiding-extensions" aria-label="Explore braiding extensions">
-                <img src="IMG_4549.jpeg" alt="Braiding extensions collection" loading="lazy">
-            </a>
-            <div class="category-card-info">
-                <span class="category-number">03 / BRAIDING EXTENSIONS</span>
-                <h3>Braiding Extensions</h3>
-                <p>Find the finishing touch for your next braid look.</p>
-                <a href="shop.html#braiding-extensions" class="category-link">EXPLORE EXTENSIONS</a>
-            </div>
-        </article>
-    </div>
-</section>
-<!-- WHAT'S YOUR VIBE SECTION -->
-
-<section class="vibe-section" id="vibe">
-
-    <div class="vibe-content">
-
-        <span class="vibe-eyebrow">A LITTLE ABOUT YOUR STYLE</span>
-
-        <h2 class="vibe-title">
-    What's your <em>vibe?</em>
-</h2>
-
-        <p class="vibe-description">
-            Every hair choice says something.
-            Which one speaks to you?
-        </p>
-
-        <div class="vibe-options">
-
-            <button type="button" class="vibe-option" aria-pressed="false" data-vibe="waves">
-                <span class="vibe-number">01</span>
-                <span class="vibe-name">Waves Girly</span>
-            </button>
-
-            <button type="button" class="vibe-option" aria-pressed="false" data-vibe="pixie">
-                <span class="vibe-number">02</span>
-                <span class="vibe-name">Pixie Cut Babe</span>
-            </button>
-
-            <button type="button" class="vibe-option" aria-pressed="false" data-vibe="straight">
-                <span class="vibe-number">03</span>
-                <span class="vibe-name">Straight Doll</span>
-            </button>
-
-            <button type="button" class="vibe-option" aria-pressed="false" data-vibe="curly">
-                <span class="vibe-number">04</span>
-                <span class="vibe-name">Curly Hair Lady</span>
-            </button>
-
-            <button type="button" class="vibe-option" aria-pressed="false" data-vibe="afro">
-                <span class="vibe-number">05</span>
-                <span class="vibe-name">Afro Queen</span>
-            </button>
-
-        </div>
-
-        <div class="vibe-message" id="vibeMessage" aria-live="polite">
-        </div>
-
-    </div>
-
-</section>
-<!-- WHOLESALE PREVIEW -->
-
-<section class="wholesale-preview" id="wholesale">
-
-    <div class="wholesale-heading">
-        <span class="wholesale-eyebrow">FOR BUSINESSES</span>
-        <h2>Wholesale with Zel's</h2>
-    </div>
-
-    <div class="wholesale-carousel" tabindex="0" role="region" aria-label="Wholesale campaign images. Swipe or use the arrow keys to browse.">
-
-        <div class="wholesale-track">
-
-            <div class="wholesale-slide">
-                <img
-                    src="D8996C3D-050C-4C16-AF6B-3AB27FC91456.png"
-                    alt="Zel's Hair Collection wholesale campaign"
-                >
-            </div>
-
-            <div class="wholesale-slide">
-                <img
-                    src="F2ACBDA9-EA44-4B22-9827-C1923199E2FD.png"
-                    alt="Wholesale with Zel's Hair Collection"
-                >
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="wholesale-description">
-
-        <p>
-            Looking to purchase hair in bulk for your business?
-            Discover our wholesale options and get in touch with us.
-        </p>
-
-        <a href="wholesale.html" class="wholesale-link">
-            EXPLORE WHOLESALE
-        </a>
-
-    </div>
-
-</section>
-
-<!-- END WHOLESALE PREVIEW -->
-<!-- APPOINTMENT PREVIEW SECTION -->
-
-<section class="appointment-preview" id="appointments">
-
-    <div class="appointment-heading">
-        <h2>BOOK YOUR APPOINTMENT</h2>
-    </div>
-
-    <div class="appointment-image">
-        <img
-    src="IMG_4661.jpeg"
-    alt="Book your next hair appointment with Zel's"
->
-    </div>
-
-    <div class="appointment-content">
-
-        <h3>Your next look, <em>booked.</em></h3>
-
-        <p class="appointment-intro">
-            Every great look deserves the right hands.
-        </p>
-
-        <p class="appointment-description">
-            Whether you're going for a sleek sew-in, a polished
-            ponytail or beautifully styled braids, Zel's is here
-            to help bring your next look together.
-        </p>
-
-        <div class="appointment-services">
-
-            <span class="services-label">OUR APPOINTMENT SERVICES</span>
-
-            <div class="service-item">
-                <span>01</span>
-                <p>SEW-IN INSTALLATIONS</p>
-            </div>
-
-            <div class="service-item">
-                <span>02</span>
-                <p>PONYTAIL STYLING</p>
-            </div>
-
-            <div class="service-item">
-                <span>03</span>
-                <p>BRAIDING SERVICES</p>
-            </div>
-
-        </div>
-
-        <p class="appointment-closing">
-            Ready for your next appointment?
-        </p>
-
-        <a href="appointments.html" class="appointment-link">
-            BOOK AN APPOINTMENT
-        </a>
-
-    </div>
-
-</section>
-
-<!-- END APPOINTMENT PREVIEW -->
-<!-- DELIVERY INFORMATION -->
-<section class="delivery-section" id="delivery">
-
-    <div class="delivery-heading">
-        <span class="delivery-eyebrow">SHOP WITH CONFIDENCE</span>
-        <h2>KNOW ABOUT <em>DELIVERY</em></h2>
-    </div>
-
-    <div class="delivery-steps">
-
-        <div class="delivery-step">
-            <span class="delivery-number">01</span>
-            <div class="delivery-step-content">
-                <h3>PLACE YOUR ORDER</h3>
-                <p>
-                    Choose your preferred hair and view it in your cart
-                    to continue the process and confirm your order.
-                </p>
-            </div>
-        </div>
-
-        <div class="delivery-step">
-            <span class="delivery-number">02</span>
-            <div class="delivery-step-content">
-                <h3>ORDER CONFIRMATION</h3>
-                <p>
-                    Proceed with the order confirmation process
-                    to complete your purchase.
-                </p>
-            </div>
-        </div>
-
-        <div class="delivery-step">
-            <span class="delivery-number">03</span>
-            <div class="delivery-step-content">
-                <h3>NATIONWIDE DELIVERY</h3>
-                <p>
-                    Wherever you are in Ghana, Zel's can deliver
-                    your order to you. We offer nationwide delivery.
-                </p>
-            </div>
-        </div>
-
-        </div>
-
-    <div class="delivery-more">
-        <a href="contact-delivery.html" class="delivery-more-link">
-            KNOW MORE ABOUT DELIVERY
-        </a>
-    </div>
-
-</section>
-<!-- ZEL'S GALLERY & HAIR QUIZ -->
-<section class="gallery-preview" id="gallery">
-
-    <div class="gallery-heading">
-        <span class="gallery-eyebrow">A LITTLE INSPIRATION</span>
-        <h2>
-            THE ZEL'S
-            <em>GALLERY</em>
-        </h2>
-    </div>
-    
-    <div class="gallery-video">
-        <video autoplay muted loop playsinline preload="metadata">
-            <source src="89947edc-99c5-4650-9aa6-1e24f6a832fc.mp4" type="video/mp4">
-            Your browser does not support this video.
-        </video>
-    </div>
-
-    <a href="gallery.html" class="gallery-link">
-        EXPLORE THE GALLERY
-    </a>
-
-</section>
-
-    <!-- CUSTOMER REVIEWS -->
-
-<section class="reviews-section" id="reviews">
-
-    <h2 class="reviews-heading">Reviews</h2>
-
-    <div class="reviews-carousel">
-        <button class="review-arrow" id="prevReview" type="button" aria-label="Previous review">‹</button>
-        <div class="reviews-viewport" aria-live="polite">
-            <div class="reviews-track">
-
-        <article class="review-card">
-            <div class="review-top">
-                <div class="review-stars" aria-label="5 out of 5 stars">
-                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                </div>
-                <span class="review-label">Customer review</span>
-            </div>
-            <h3 class="review-title">I love the textures of the hair</h3>
-            <p class="review-message">I love the textures of the hair so much.</p>
-            <div class="review-author">Abena Acheampong</div>
-        </article>
-
-        <article class="review-card">
-            <div class="review-top">
-                <div class="review-stars" aria-label="5 out of 5 stars">
-                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                </div>
-                <span class="review-label">Customer review</span>
-            </div>
-            <h3 class="review-title">Exactly what I was looking for</h3>
-            <p class="review-message">The hair was exactly what I was looking for. I'm so happy with my purchase.</p>
-            <div class="review-author">Nana Ama</div>
-        </article>
-
-        <article class="review-card">
-            <div class="review-top">
-                <div class="review-stars" aria-label="5 out of 5 stars">
-                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                </div>
-                <span class="review-label">Customer review</span>
-            </div>
-            <h3 class="review-title">Beautiful hair quality</h3>
-            <p class="review-message">Beautiful quality and the hair feels so soft.</p>
-            <div class="review-author">Esi Mensah</div>
-        </article>
-
-        <article class="review-card">
-            <div class="review-top">
-                <div class="review-stars" aria-label="5 out of 5 stars">
-                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                </div>
-                <span class="review-label">Customer review</span>
-            </div>
-            <h3 class="review-title">Absolutely love my hair</h3>
-            <p class="review-message">I absolutely love my hair. Definitely ordering again!</p>
-            <div class="review-author">Akosua</div>
-        </article>
-
-        <article class="review-card">
-            <div class="review-top">
-                <div class="review-stars" aria-label="5 out of 5 stars">
-                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                </div>
-                <span class="review-label">Customer review</span>
-            </div>
-            <h3 class="review-title">Exceeded my expectations</h3>
-            <p class="review-message">The quality exceeded my expectations. Really lovely hair.</p>
-            <div class="review-author">Mabel Owusu</div>
-        </article>
-
-            </div>
-        </div>
-        <button class="review-arrow" id="nextReview" type="button" aria-label="Next review">›</button>
-    </div>
-
-    <div class="review-summary">
-        <span>5.0 / 5</span>
-        <span>·</span>
-        <span>5 sample reviews</span>
-    </div>
-
-    <p class="review-disclaimer">
-        A little preview of what customers have to say.
-    </p>
-</section>
-    <!-- PERMANENT NEWSLETTER SECTION -->
-<section class="newsletter" id="newsletter" aria-labelledby="newsletterTitle">
-    <div class="newsletter-inner">
-        <span class="newsletter-eyebrow">A NOTE FROM ZEL'S</span>
-        <h2 id="newsletterTitle">A little <em>hair mail?</em></h2>
-        <p>Sign up for free updates on new arrivals, offers and hair-care notes. Unsubscribe whenever you like.</p>
-        <form class="newsletter-form" id="newsletterForm">
-            <label class="visually-hidden" for="newsletterEmail">Email address</label>
-            <input type="email" id="newsletterEmail" name="email" placeholder="Enter your email address" autocomplete="email" required>
-            <button type="submit">SIGN ME UP</button>
-        </form>
-        <p class="form-message" id="newsletterFeedback" aria-live="polite"></p>
-    </div>
-</section>
-
-<!-- SHORT BLACK FOOTER -->
-<footer class="zels-footer">
-    <div class="zels-footer-content">
-        <a href="index.html" class="zels-footer-brand">ZEL'S HAIR COLLECTION</a>
-        <nav class="zels-footer-links" aria-label="Footer navigation">
-            <a href="shop.html">Shop</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="#delivery">Delivery</a>
-            <a href="help.html">Help</a>
-            <a href="wholesale.html">Wholesale with Zel</a>
-        </nav>
-    </div>
-    <div class="zels-footer-bottom">
-        <p>© 2026 Zel's Hair Collection. All rights reserved.</p>
-    </div>
-</footer>
- <script src="cart.js" defer></script>
-<script src="script.js" defer></script>   
-
-<!-- ZEL'S FLOATING CONTACT TOOLS -->
-
-<div class="zels-floating-tools">
-
-    <!-- ZEL'S AI -->
-    <button
-        class="zels-ai-button"
-        id="zelsAiButton"
-        aria-label="Open Zel's AI assistant"
-        aria-expanded="false"
-        type="button"
-    >
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 5 L28.5 18.5 L42 23 L28.5 27.5 L24 41 L19.5 27.5 L6 23 L19.5 18.5 Z"
-                  fill="none" stroke="currentColor" stroke-width="1.7"
-                  stroke-linejoin="round"/>
-        </svg>
-    </button>
-
-    <!-- WHATSAPP -->
-    <a
-        class="zels-whatsapp"
-        href="https://wa.me/233536115258"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Zel's on WhatsApp"
-    >
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="22" fill="#25D366"/>
-            <path d="M15 37 L17 31.5 C12 25 14 16 20 13
-                     C27 9 36 14 37 22 C39 31 30 38 22 35
-                     C20 35 18 36 15 37Z"
-                  fill="none" stroke="#fff" stroke-width="2"
-                  stroke-linejoin="round"/>
-            <path d="M20 18 C19 20 21 24 24 27
-                     C27 30 30 30 31 28
-                     L28 25 L25 27
-                     C23 26 22 24 21 22
-                     L23 20Z"
-                  fill="#fff"/>
-        </svg>
-    </a>
-
+<div class="category-intro scroll-reveal">
+<span>THE COLLECTION</span>
+<h2 id="shopTitle">Find your next <em>look.</em></h2>
+<p>Explore wigs, bundles and braiding extensions.</p>
 </div>
 
-<!-- SHARED SHOPPING CART -->
+<div class="category-grid">
+<article class="category-card scroll-reveal" id="wigs">
+<a class="category-card-image" href="shop.html#wigs" aria-label="Explore wigs">
+<img src="IMG_4551.jpeg" alt="Wigs collection" loading="lazy">
+</a>
+<div class="category-card-info">
+<span class="category-number">01 / WIGS</span>
+<h3>Wigs</h3>
+<p>Styles for the looks you love.</p>
+<a href="shop.html#wigs" class="category-link">EXPLORE WIGS</a>
+</div>
+</article>
+
+<article class="category-card scroll-reveal" id="bundles">
+<a class="category-card-image" href="shop.html#bundles" aria-label="Explore hair bundles">
+<img src="IMG_4550.jpeg" alt="Hair bundles collection" loading="lazy">
+</a>
+<div class="category-card-info">
+<span class="category-number">02 / BUNDLES</span>
+<h3>Hair Bundles</h3>
+<p>Textures to complement your next style.</p>
+<a href="shop.html#bundles" class="category-link">EXPLORE BUNDLES</a>
+</div>
+</article>
+
+<article class="category-card scroll-reveal" id="braiding">
+<a class="category-card-image" href="shop.html#braiding-extensions" aria-label="Explore braiding extensions">
+<img src="IMG_4549.jpeg" alt="Braiding extensions collection" loading="lazy">
+</a>
+<div class="category-card-info">
+<span class="category-number">03 / BRAIDING EXTENSIONS</span>
+<h3>Braiding Extensions</h3>
+<p>Find the finishing touch for your next braid look.</p>
+<a href="shop.html#braiding-extensions" class="category-link">EXPLORE EXTENSIONS</a>
+</div>
+</article>
+</div>
+</section>
+
+<section class="vibe-section" id="vibe">
+<div class="vibe-content">
+<span class="vibe-eyebrow">A LITTLE ABOUT YOUR STYLE</span>
+<h2 class="vibe-title">What's your <em>vibe?</em></h2>
+<p class="vibe-description">Every hair choice says something. Which one speaks to you?</p>
+
+<div class="vibe-options">
+<button type="button" class="vibe-option" aria-pressed="false" data-vibe="waves">
+<span class="vibe-number">01</span><span class="vibe-name">Waves Girly</span>
+</button>
+<button type="button" class="vibe-option" aria-pressed="false" data-vibe="pixie">
+<span class="vibe-number">02</span><span class="vibe-name">Pixie Cut Babe</span>
+</button>
+<button type="button" class="vibe-option" aria-pressed="false" data-vibe="straight">
+<span class="vibe-number">03</span><span class="vibe-name">Straight Doll</span>
+</button>
+<button type="button" class="vibe-option" aria-pressed="false" data-vibe="curly">
+<span class="vibe-number">04</span><span class="vibe-name">Curly Hair Lady</span>
+</button>
+<button type="button" class="vibe-option" aria-pressed="false" data-vibe="afro">
+<span class="vibe-number">05</span><span class="vibe-name">Afro Queen</span>
+</button>
+</div>
+
+<div class="vibe-message" id="vibeMessage" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="wholesale-preview" id="wholesale">
+<div class="wholesale-heading">
+<span class="wholesale-eyebrow">FOR BUSINESSES</span>
+<h2>Wholesale with Zel's</h2>
+</div>
+
+<div class="wholesale-carousel" tabindex="0" role="region" aria-label="Wholesale campaign images. Swipe or use the arrow keys to browse.">
+<div class="wholesale-track">
+<div class="wholesale-slide">
+<img src="D8996C3D-050C-4C16-AF6B-3AB27FC91456.png" alt="Zel's Hair Collection wholesale campaign">
+</div>
+<div class="wholesale-slide">
+<img src="F2ACBDA9-EA44-4B22-9827-C1923199E2FD.png" alt="Wholesale with Zel's Hair Collection">
+</div>
+</div>
+</div>
+
+<div class="wholesale-description">
+<p>Looking to purchase hair in bulk for your business? Discover our wholesale options and get in touch with us.</p>
+<a href="wholesale.html" class="wholesale-link">EXPLORE WHOLESALE</a>
+</div>
+</section>
+
+<section class="appointment-preview" id="appointments">
+<div class="appointment-heading">
+<h2>BOOK YOUR APPOINTMENT</h2>
+</div>
+
+<div class="appointment-image">
+<img src="IMG_4661.jpeg" alt="Book your next hair appointment with Zel's">
+</div>
+
+<div class="appointment-content">
+<h3>Your next look, <em>booked.</em></h3>
+<p class="appointment-intro">Every great look deserves the right hands.</p>
+
+<p class="appointment-description">
+Whether you're going for a sleek sew-in, a polished ponytail or beautifully styled braids, Zel's is here to help bring your next look together.
+</p>
+
+<div class="appointment-services">
+<span class="services-label">OUR APPOINTMENT SERVICES</span>
+
+<div class="service-item">
+<span>01</span><p>SEW-IN INSTALLATIONS</p>
+</div>
+<div class="service-item">
+<span>02</span><p>PONYTAIL STYLING</p>
+</div>
+<div class="service-item">
+<span>03</span><p>BRAIDING SERVICES</p>
+</div>
+</div>
+
+<p class="appointment-closing">Ready for your next appointment?</p>
+<a href="appointments.html" class="appointment-link">BOOK AN APPOINTMENT</a>
+</div>
+</section>
+
+<section class="delivery-section" id="delivery">
+<div class="delivery-heading">
+<span class="delivery-eyebrow">SHOP WITH CONFIDENCE</span>
+<h2>KNOW ABOUT <em>DELIVERY</em></h2>
+</div>
+
+<div class="delivery-steps">
+<div class="delivery-step">
+<span class="delivery-number">01</span>
+<div class="delivery-step-content">
+<h3>PLACE YOUR ORDER</h3>
+<p>Choose your preferred hair and view it in your cart to continue the process and confirm your order.</p>
+</div>
+</div>
+
+<div class="delivery-step">
+<span class="delivery-number">02</span>
+<div class="delivery-step-content">
+<h3>ORDER CONFIRMATION</h3>
+<p>Proceed with the order confirmation process to complete your purchase.</p>
+</div>
+</div>
+
+<div class="delivery-step">
+<span class="delivery-number">03</span>
+<div class="delivery-step-content">
+<h3>NATIONWIDE DELIVERY</h3>
+<p>Wherever you are in Ghana, Zel's can deliver your order to you. We offer nationwide delivery.</p>
+</div>
+</div>
+</div>
+
+<div class="delivery-more">
+<a href="contact-delivery.html" class="delivery-more-link">KNOW MORE ABOUT DELIVERY</a>
+</div>
+</section>
+
+<section class="gallery-preview" id="gallery">
+<div class="gallery-heading">
+<span class="gallery-eyebrow">A LITTLE INSPIRATION</span>
+<h2>THE ZEL'S <em>GALLERY</em></h2>
+</div>
+
+<div class="gallery-video">
+<video autoplay muted loop playsinline preload="metadata">
+<source src="89947edc-99c5-4650-9aa6-1e24f6a832fc.mp4" type="video/mp4">
+Your browser does not support this video.
+</video>
+</div>
+
+<a href="gallery.html" class="gallery-link">EXPLORE THE GALLERY</a>
+</section>
+
+<section class="reviews-section" id="reviews">
+<h2 class="reviews-heading">Reviews</h2>
+
+<div class="reviews-carousel">
+<button class="review-arrow" id="prevReview" type="button" aria-label="Previous review">‹</button>
+
+<div class="reviews-viewport" aria-live="polite">
+<div class="reviews-track">
+
+<article class="review-card">
+<div class="review-top">
+<div class="review-stars" aria-label="5 out of 5 stars">
+<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+</div>
+<span class="review-label">Customer review</span>
+</div>
+<h3 class="review-title">I love the textures of the hair</h3>
+<p class="review-message">I love the textures of the hair so much.</p>
+<div class="review-author">Abena Acheampong</div>
+</article>
+
+<article class="review-card">
+<div class="review-top">
+<div class="review-stars" aria-label="5 out of 5 stars">
+<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+</div>
+<span class="review-label">Customer review</span>
+</div>
+<h3 class="review-title">Exactly what I was looking for</h3>
+<p class="review-message">The hair was exactly what I was looking for. I'm so happy with my purchase.</p>
+<div class="review-author">Nana Ama</div>
+</article>
+
+<article class="review-card">
+<div class="review-top">
+<div class="review-stars" aria-label="5 out of 5 stars">
+<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+</div>
+<span class="review-label">Customer review</span>
+</div>
+<h3 class="review-title">Beautiful hair quality</h3>
+<p class="review-message">Beautiful quality and the hair feels so soft.</p>
+<div class="review-author">Esi Mensah</div>
+</article>
+
+<article class="review-card">
+<div class="review-top">
+<div class="review-stars" aria-label="5 out of 5 stars">
+<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+</div>
+<span class="review-label">Customer review</span>
+</div>
+<h3 class="review-title">Absolutely love my hair</h3>
+<p class="review-message">I absolutely love my hair. Definitely ordering again!</p>
+<div class="review-author">Akosua</div>
+</article>
+
+<article class="review-card">
+<div class="review-top">
+<div class="review-stars" aria-label="5 out of 5 stars">
+<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+</div>
+<span class="review-label">Customer review</span>
+</div>
+<h3 class="review-title">Exceeded my expectations</h3>
+<p class="review-message">The quality exceeded my expectations. Really lovely hair.</p>
+<div class="review-author">Mabel Owusu</div>
+</article>
+
+</div>
+</div>
+
+<button class="review-arrow" id="nextReview" type="button" aria-label="Next review">›</button>
+</div>
+
+<div class="review-summary">
+<span>5.0 / 5</span><span>·</span><span>5 sample reviews</span>
+</div>
+<p class="review-disclaimer">A little preview of what customers have to say.</p>
+</section>
+
+<section class="newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+<div class="newsletter-inner">
+<span class="newsletter-eyebrow">A NOTE FROM ZEL'S</span>
+<h2 id="newsletterTitle">A little <em>hair mail?</em></h2>
+<p>Sign up for free updates on new arrivals, offers and hair-care notes. Unsubscribe whenever you like.</p>
+
+<form class="newsletter-form" id="newsletterForm">
+<label class="visually-hidden" for="newsletterEmail">Email address</label>
+<input type="email" id="newsletterEmail" name="email" placeholder="Enter your email address" autocomplete="email" required>
+<button type="submit">SIGN ME UP</button>
+</form>
+
+<p class="form-message" id="newsletterFeedback" aria-live="polite"></p>
+</div>
+</section>
+
+<footer class="zels-footer">
+<div class="zels-footer-content">
+<a href="index.html" class="zels-footer-brand">ZEL'S HAIR COLLECTION</a>
+
+<nav class="zels-footer-links" aria-label="Footer navigation">
+<a href="shop.html">Shop</a>
+<a href="gallery.html">Gallery</a>
+<a href="#delivery">Delivery</a>
+<a href="help.html">Help</a>
+<a href="wholesale.html">Wholesale with Zel</a>
+</nav>
+</div>
+
+<div class="zels-footer-bottom">
+<p>© 2026 Zel's Hair Collection. All rights reserved.</p>
+</div>
+</footer>
+
+<script src="cart.js" defer></script>
+<script src="script.js" defer></script>
+
+<div class="zels-floating-tools">
+<button class="zels-ai-button" id="zelsAiButton" aria-label="Open Zel's AI assistant" aria-expanded="false" type="button">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<path d="M24 5 L28.5 18.5 L42 23 L28.5 27.5 L24 41 L19.5 27.5 L6 23 L19.5 18.5 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+</svg>
+</button>
+
+<a class="zels-whatsapp" href="https://wa.me/233536115258" target="_blank" rel="noopener noreferrer" aria-label="Chat with Zel's on WhatsApp">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<circle cx="24" cy="24" r="22" fill="#25D366"/>
+<path d="M15 37 L17 31.5 C12 25 14 16 20 13 C27 9 36 14 37 22 C39 31 30 38 22 35 C20 35 18 36 15 37Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M20 18 C19 20 21 24 24 27 C27 30 30 30 31 28 L28 25 L25 27 C23 26 22 24 21 22 L23 20Z" fill="#fff"/>
+</svg>
+</a>
+</div>
+
 <div class="cart-backdrop" data-cart-close hidden></div>
 
-<aside class="cart-drawer" id="shoppingCart"
-       aria-label="Shopping cart" aria-hidden="true">
+<aside class="cart-drawer" id="shoppingCart" aria-label="Shopping cart" aria-hidden="true">
+<div class="cart-drawer-header">
+<div>
+<span class="cart-eyebrow">YOUR SELECTION</span>
+<h2>Your Cart <span data-cart-heading-count>(0)</span></h2>
+</div>
+<button type="button" class="cart-close" data-cart-close aria-label="Close cart">×</button>
+</div>
 
-    <div class="cart-drawer-header">
-        <div>
-            <span class="cart-eyebrow">YOUR SELECTION</span>
-            <h2>Your Cart <span data-cart-heading-count>(0)</span></h2>
-        </div>
-        <button type="button" class="cart-close"
-                data-cart-close aria-label="Close cart">×</button>
-    </div>
+<div class="cart-items" id="cartItems">
+<p class="cart-empty">Your cart is currently empty.</p>
+</div>
 
-    <div class="cart-items" id="cartItems">
-        <p class="cart-empty">Your cart is currently empty.</p>
-    </div>
-
-    <div class="cart-drawer-footer">
-        <div class="cart-total-row">
-            <span>Subtotal</span>
-            <strong id="cartSubtotal">GHC 0.00</strong>
-        </div>
-        <p class="cart-note">Delivery charges can be confirmed when placing your order.</p>
-        <button type="button" class="cart-checkout" id="cartCheckout">
-            CONTINUE TO ORDER
-        </button>
-    </div>
+<div class="cart-drawer-footer">
+<div class="cart-total-row">
+<span>Subtotal</span>
+<strong id="cartSubtotal">GHC 0.00</strong>
+</div>
+<p class="cart-note">Delivery charges can be confirmed when placing your order.</p>
+<button type="button" class="cart-checkout" id="cartCheckout">CONTINUE TO ORDER</button>
+</div>
 </aside>
+
 </body>
 </html>
