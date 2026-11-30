@@ -1,6 +1,5 @@
-
 // ZEL'S HAIR COLLECTION — HOMEPAGE INTERACTIONS
-// Matches index.html and style.css in this folder.
+// Homepage navigation, search panel, reveals, vibe selector and reviews.
 
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const closeMenu = () => {
     if (!menuButton || !mainNav) return;
+
     mainNav.classList.remove('is-open');
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open menu');
@@ -19,24 +19,93 @@ document.addEventListener('DOMContentLoaded', () => {
   if (menuButton && mainNav) {
     menuButton.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('is-open');
+
       menuButton.setAttribute('aria-expanded', String(isOpen));
       menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
-    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
 
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeMenu();
     });
 
     document.addEventListener('click', event => {
-      if (mainNav.classList.contains('is-open') &&
-          !mainNav.contains(event.target) &&
-          !menuButton.contains(event.target)) closeMenu();
+      if (
+        mainNav.classList.contains('is-open') &&
+        !mainNav.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        closeMenu();
+      }
     });
 
     window.addEventListener('resize', () => {
       if (window.innerWidth > 760) closeMenu();
+    });
+  }
+
+  // HOMEPAGE SEARCH
+  const searchToggle = document.getElementById('homeSearchToggle');
+  const searchPanel = document.getElementById('homeSearchPanel');
+  const searchForm = document.getElementById('homeSearchForm');
+  const searchInput = document.getElementById('homeSearchInput');
+  const searchFeedback = document.getElementById('homeSearchFeedback');
+
+  const closeSearch = () => {
+    if (!searchToggle || !searchPanel) return;
+
+    searchPanel.hidden = true;
+    searchToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  if (searchToggle && searchPanel) {
+    searchToggle.addEventListener('click', () => {
+      const opening = searchPanel.hidden;
+
+      searchPanel.hidden = !opening;
+      searchToggle.setAttribute('aria-expanded', String(opening));
+
+      if (opening && searchInput) {
+        searchInput.focus();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeSearch();
+    });
+
+    document.addEventListener('click', event => {
+      if (
+        !searchPanel.hidden &&
+        !searchPanel.contains(event.target) &&
+        !searchToggle.contains(event.target)
+      ) {
+        closeSearch();
+      }
+    });
+  }
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const query = searchInput.value.trim();
+
+      if (!query) {
+        if (searchFeedback) {
+          searchFeedback.textContent = 'Enter a product or style to search.';
+        }
+
+        searchInput.focus();
+        return;
+      }
+
+      // Sends the search term to the shop page.
+      // The shop JavaScript must read this URL parameter.
+      window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
     });
   }
 
@@ -55,14 +124,19 @@ document.addEventListener('DOMContentLoaded', () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -35px 0px'
+    });
 
     revealTargets.forEach(element => {
       element.classList.add('reveal-item');
       revealObserver.observe(element);
     });
   } else {
-    revealTargets.forEach(element => element.classList.add('is-visible'));
+    revealTargets.forEach(element => {
+      element.classList.add('is-visible');
+    });
   }
 
   // WHAT'S YOUR VIBE?
@@ -83,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       option.addEventListener('click', function () {
         const message = vibeMessages[this.dataset.vibe];
+
         if (!message) return;
 
         vibeOptions.forEach(item => {
@@ -116,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // WHOLESALE IMAGE PEEK CAROUSEL
+  // WHOLESALE IMAGE CAROUSEL KEYBOARD SUPPORT
   const wholesaleCarousel = document.querySelector('.wholesale-carousel');
 
   if (wholesaleCarousel) {
@@ -136,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // CUSTOMER REVIEWS
   const reviewTrack = document.querySelector('.reviews-track');
+
   const reviewCards = reviewTrack
     ? Array.from(reviewTrack.querySelectorAll('.review-card'))
     : [];
@@ -150,7 +226,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     currentReview = (index + reviewCards.length) % reviewCards.length;
 
-    const offset = reviewCards[currentReview].offsetLeft - reviewTrack.offsetLeft;
+    const offset =
+      reviewCards[currentReview].offsetLeft - reviewTrack.offsetLeft;
+
     reviewTrack.style.transform = `translateX(-${offset}px)`;
 
     reviewCards.forEach((card, cardIndex) => {
@@ -158,22 +236,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
       card.setAttribute('aria-hidden', String(!isCurrent));
 
-      if (isCurrent) card.removeAttribute('inert');
-      else card.setAttribute('inert', '');
+      if (isCurrent) {
+        card.removeAttribute('inert');
+      } else {
+        card.setAttribute('inert', '');
+      }
     });
   }
 
   if (reviewTrack && reviewCards.length) {
-    previousReview?.addEventListener('click', () => showReview(currentReview - 1));
-    nextReview?.addEventListener('click', () => showReview(currentReview + 1));
+    previousReview?.addEventListener('click', () => {
+      showReview(currentReview - 1);
+    });
+
+    nextReview?.addEventListener('click', () => {
+      showReview(currentReview + 1);
+    });
 
     showReview(0);
 
-    window.addEventListener('resize', () => showReview(currentReview));
+    window.addEventListener('resize', () => {
+      showReview(currentReview);
+    });
   }
 
-  // NEWSLETTER FORM
-  // Front-end acknowledgement only; no mailing service is connected yet.
+  // NEWSLETTER FRONT-END ACKNOWLEDGEMENT ONLY.
+  // No mailing-list service is connected yet.
   const newsletterForm = document.getElementById('newsletterForm');
   const newsletterFeedback = document.getElementById('newsletterFeedback');
 
