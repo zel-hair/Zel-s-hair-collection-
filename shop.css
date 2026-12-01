@@ -1,18 +1,18 @@
 
 /* =========================================
-   ZEL'S HAIR COLLECTION — SHOP PAGE
-   Clean white editorial design
+   ZEL'S HAIR COLLECTION — PINK SHOP EDIT
    ========================================= */
 
 .shop-page {
-  background: #fff;
-  color: #171717;
+  background: #fff8fb;
+  color: #24151c;
 }
 
 .shop-page .shop-site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
+  background: #fff;
 }
 
 .shop-page .brand-name {
@@ -23,9 +23,7 @@
   position: relative;
 }
 
-/* =========================================
-   HEADER COUNTER
-   ========================================= */
+/* CART COUNTER */
 
 .shop-cart-count {
   position: absolute;
@@ -37,14 +35,12 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #000;
+  background: #c45b83;
   color: #fff;
   font: 600 9px/1 sans-serif;
 }
 
-/* =========================================
-   SHOP HERO
-   ========================================= */
+/* SHOP HERO */
 
 .shop-hero {
   min-height: 280px;
@@ -54,7 +50,7 @@
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  background: #f8f8f6;
+  background: #f8dce7;
   isolation: isolate;
 }
 
@@ -67,7 +63,7 @@
 .shop-eyebrow,
 .shop-section-kicker {
   display: block;
-  color: #777;
+  color: #986477;
   font: 600 10px/1.5 Montserrat, sans-serif;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -75,19 +71,19 @@
 
 .shop-hero h1 {
   margin: 12px 0;
-  color: #171717;
+  color: #321c28;
   font: 500 clamp(42px, 6vw, 72px)/.98 "Cormorant Garamond", Georgia, serif;
 }
 
 .shop-hero h1 em,
 .shop-category-heading h2 em {
-  color: #777;
+  color: #bd6487;
   font-weight: 500;
 }
 
 .shop-hero-copy p {
   max-width: 470px;
-  color: #707070;
+  color: #765563;
   font: 400 14px/1.9 Montserrat, sans-serif;
 }
 
@@ -98,9 +94,9 @@
   display: grid;
   place-content: center;
   text-align: center;
-  border: 1px solid #cfcfcf;
+  border: 1px solid #c77d99;
   border-radius: 50%;
-  color: #171717;
+  color: #713b53;
   transform: rotate(8deg);
   position: relative;
   z-index: 1;
@@ -110,7 +106,7 @@
   content: "";
   position: absolute;
   inset: 10px;
-  border: 1px dashed #ccc;
+  border: 1px dashed #c77d99;
   border-radius: 50%;
 }
 
@@ -136,7 +132,7 @@
   height: 260px;
   right: 17%;
   top: -180px;
-  background: #ededeb;
+  background: #f2c5d6;
 }
 
 .shop-hero-decoration-two {
@@ -144,16 +140,15 @@
   height: 170px;
   right: 5%;
   bottom: -130px;
-  border: 1px solid #d5d5d5;
+  border: 1px solid #d99bb3;
 }
 
-/* =========================================
-   CATEGORY NAVIGATION
-   ========================================= */
+/* CATEGORY NAVIGATION */
 
 .shop-category-navigation {
   padding: 34px 8% 28px;
   text-align: center;
+  background: #fff8fb;
 }
 
 .shop-category-navigation .shop-section-kicker {
@@ -172,27 +167,25 @@
   align-items: center;
   gap: 14px;
   padding: 12px 17px;
-  border: 1px solid #dedede;
+  border: 1px solid #e8bfd0;
   border-radius: 30px;
-  color: #222;
+  color: #593344;
   text-decoration: none;
   font: 500 12px/1.3 Montserrat, sans-serif;
   transition: .2s ease;
 }
 
 .shop-category-links a span {
-  color: #777;
+  color: #b77991;
   font: 600 9px Montserrat, sans-serif;
 }
 
 .shop-category-links a:hover {
-  background: #f4f4f2;
-  border-color: #999;
+  background: #f8e3eb;
+  border-color: #c77d99;
 }
 
-/* =========================================
-   SHOP SEARCH
-   ========================================= */
+/* SHOP SEARCH */
 
 .shop-search-panel {
   width: min(100% - 40px, 680px);
@@ -200,19 +193,19 @@
   margin: 0 auto 28px;
   padding: 22px;
   background: #fff;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #edccda;
 }
 
 .shop-search-panel label {
   display: block;
   margin-bottom: 8px;
-  color: #111;
+  color: #321c28;
   font: 600 11px Montserrat, sans-serif;
 }
 
 .shop-search-field {
   display: flex;
-  border-bottom: 1px solid #111;
+  border-bottom: 1px solid #bd7893;
 }
 
 .shop-search-field input {
@@ -222,12 +215,8 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #171717;
+  color: #321c28;
   font: 13px Montserrat, sans-serif;
-}
-
-.shop-search-field input:focus {
-  outline: none;
 }
 
 .shop-search-field button {
@@ -235,23 +224,22 @@
   padding: 0 12px;
   border: 0;
   background: transparent;
-  color: #171717;
+  color: #8c4c68;
   font-size: 24px;
   cursor: pointer;
 }
 
 #shopSearchFeedback {
   margin: 8px 0 0;
-  color: #777;
+  color: #956b7c;
   font: 11px Montserrat, sans-serif;
 }
 
-/* =========================================
-   PRODUCT SECTIONS
-   ========================================= */
+/* PRODUCT SECTIONS */
 
 .shop-products-wrap {
   padding: 10px 7% 65px;
+  background: #fff8fb;
 }
 
 .shop-product-section {
@@ -260,13 +248,13 @@
 }
 
 .shop-product-section + .shop-product-section {
-  border-top: 1px solid #e8e8e8;
+  border-top: 1px solid #f0dce4;
 }
 
 .shop-product-section-pink {
   margin: 0 -2%;
   padding: 42px 2% 55px;
-  background: #f8f8f6;
+  background: #fceaf1;
 }
 
 .shop-category-heading {
@@ -280,19 +268,17 @@
 
 .shop-category-heading h2 {
   margin: 8px 0 0;
-  color: #171717;
+  color: #321c28;
   font: 500 clamp(34px, 4vw, 48px)/1.05 "Cormorant Garamond", Georgia, serif;
 }
 
 .shop-category-heading > p {
   margin: 0 0 5px;
-  color: #777;
+  color: #956b7c;
   font: 12px/1.7 Montserrat, sans-serif;
 }
 
-/* =========================================
-   PRODUCT GRID
-   ========================================= */
+/* PRODUCT GRID */
 
 .shop-product-grid {
   max-width: 1200px;
@@ -306,21 +292,21 @@
   min-width: 0;
   padding: 10px;
   background: #fff;
-  border: 1px solid #e8e8e8;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, .025);
+  border: 1px solid #f0dce4;
+  box-shadow: 0 5px 18px rgba(135, 65, 91, .045);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .shop-product-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, .07);
+  box-shadow: 0 10px 25px rgba(135, 65, 91, .11);
 }
 
 .shop-product-image-wrap {
   position: relative;
   overflow: hidden;
   aspect-ratio: 1 / 1;
-  background: #f5f5f3;
+  background: #f9eaf0;
 }
 
 .shop-product-image-wrap img {
@@ -341,10 +327,10 @@
   place-items: center;
   padding: 0 6px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .94);
-  color: #171717;
+  background: rgba(255, 255, 255, .96);
+  color: #8b4966;
   font: 600 11px Montserrat, sans-serif;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  box-shadow: 0 2px 8px rgba(135, 65, 91, .08);
 }
 
 .shop-product-info {
@@ -353,19 +339,17 @@
 
 .shop-product-info h3 {
   margin: 0 0 5px;
-  color: #222;
+  color: #321c28;
   font: 600 13px/1.45 Montserrat, sans-serif;
 }
 
 .shop-product-price {
   margin: 0 0 12px;
-  color: #555;
+  color: #986477;
   font: 600 13px Montserrat, sans-serif;
 }
 
-/* =========================================
-   ADD TO CART BUTTON
-   ========================================= */
+/* ADD TO CART */
 
 .shop-add-button {
   width: 100%;
@@ -374,9 +358,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 11px;
-  border: 1px solid #222;
+  border: 1px solid #b95d80;
   background: #fff;
-  color: #171717;
+  color: #87415e;
   cursor: pointer;
   font: 600 9px Montserrat, sans-serif;
   letter-spacing: 1px;
@@ -389,9 +373,9 @@
 }
 
 .shop-add-button:hover:not(:disabled) {
-  background: #000;
+  background: #bd6487;
   color: #fff;
-  border-color: #000;
+  border-color: #bd6487;
 }
 
 .shop-add-button:disabled {
@@ -399,20 +383,16 @@
   opacity: .5;
 }
 
-/* =========================================
-   SEARCH RESULTS
-   ========================================= */
+/* SEARCH RESULTS */
 
 .shop-no-results {
   padding: 30px;
   text-align: center;
-  color: #777;
+  color: #956b7c;
   font: 13px/1.7 Montserrat, sans-serif;
 }
 
-/* =========================================
-   HELP SECTION
-   ========================================= */
+/* HELP SECTION */
 
 .shop-help-note {
   margin: 0 7% 70px;
@@ -421,8 +401,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  background: #f7f7f5;
-  border: 1px solid #e5e5e5;
+  background: #f8e3eb;
+  border: 1px solid #edccda;
   position: relative;
   overflow: hidden;
 }
@@ -433,34 +413,32 @@
 
 .shop-help-note h2 {
   margin: 5px 0;
-  color: #222;
+  color: #321c28;
   font: 500 30px "Cormorant Garamond", Georgia, serif;
 }
 
 .shop-help-note p {
   margin: 0;
-  color: #777;
+  color: #956b7c;
   font: 11px/1.8 Montserrat, sans-serif;
 }
 
 .shop-help-link {
   flex: 0 0 auto;
-  color: #171717;
+  color: #87415e;
   text-decoration: none;
   font: 600 10px Montserrat, sans-serif;
   letter-spacing: 1px;
-  border-bottom: 1px solid #171717;
+  border-bottom: 1px solid #87415e;
   padding-bottom: 5px;
   transition: color .2s ease;
 }
 
 .shop-help-link:hover {
-  color: #777;
+  color: #bd6487;
 }
 
-/* =========================================
-   NOTIFICATION
-   ========================================= */
+/* NOTIFICATION */
 
 .shop-toast {
   position: fixed;
@@ -469,7 +447,7 @@
   z-index: 1001;
   transform: translate(-50%, 15px);
   padding: 12px 18px;
-  background: #000;
+  background: #87415e;
   color: #fff;
   border-radius: 2px;
   font: 11px Montserrat, sans-serif;
@@ -483,11 +461,7 @@
   transform: translate(-50%, 0);
 }
 
-/* =========================================
-   SHARED SEARCH & CART
-   ========================================= */
-
-/* Homepage search panel */
+/* HOMEPAGE SEARCH */
 
 .home-search-panel {
   width: min(100% - 40px, 680px);
@@ -495,36 +469,36 @@
   margin: 18px auto 28px;
   padding: 22px;
   background: #fff;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #edccda;
 }
 
 .home-search-panel label {
-  color: #111;
+  color: #321c28;
 }
 
 .home-search-panel .shop-search-field {
-  border-bottom: 1px solid #111;
+  border-bottom: 1px solid #bd7893;
 }
 
 .home-search-panel .shop-search-field input {
-  color: #111;
+  color: #321c28;
 }
 
 .home-search-panel .shop-search-field button {
   padding: 0 12px;
-  background: #000;
+  background: #bd6487;
   color: #fff;
   font: 600 10px sans-serif;
   letter-spacing: 1px;
 }
 
-/* Cart backdrop */
+/* CART */
 
 .cart-backdrop {
   position: fixed;
   inset: 0;
   z-index: 998;
-  background: rgba(0, 0, 0, .42);
+  background: rgba(40, 15, 27, .42);
   opacity: 0;
   transition: opacity .25s ease;
 }
@@ -537,8 +511,6 @@
   opacity: 1;
 }
 
-/* Cart drawer */
-
 .cart-drawer {
   position: fixed;
   z-index: 999;
@@ -549,8 +521,8 @@
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #fff;
-  color: #111;
+  background: #fffafd;
+  color: #321c28;
   box-shadow: -10px 0 35px rgba(0, 0, 0, .12);
   transform: translateX(105%);
   transition: transform .3s ease, visibility .3s ease;
@@ -567,30 +539,30 @@
   justify-content: space-between;
   align-items: center;
   padding: 27px 25px 22px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #f0dce4;
 }
 
 .cart-eyebrow {
   display: block;
   margin-bottom: 7px;
-  color: #777;
+  color: #986477;
   font: 600 9px sans-serif;
   letter-spacing: 2px;
 }
 
 .cart-drawer-header h2 {
   margin: 0;
-  color: #111;
+  color: #321c28;
   font: 500 30px Georgia, serif;
 }
 
 .cart-close {
   width: 38px;
   height: 38px;
-  border: 1px solid #ddd;
+  border: 1px solid #e8c8d6;
   border-radius: 50%;
   background: #fff;
-  color: #111;
+  color: #87415e;
   font-size: 25px;
   cursor: pointer;
 }
@@ -603,7 +575,7 @@
 
 .cart-empty {
   padding: 55px 10px;
-  color: #777;
+  color: #956b7c;
   text-align: center;
   font: 13px/1.8 sans-serif;
 }
@@ -613,18 +585,18 @@
   grid-template-columns: 1fr auto;
   gap: 12px;
   padding: 20px 0;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #f0dce4;
 }
 
 .cart-item-details h3 {
   margin: 0 0 7px;
-  color: #111;
+  color: #321c28;
   font: 600 13px/1.5 sans-serif;
 }
 
 .cart-item-details p {
   margin: 0;
-  color: #555;
+  color: #956b7c;
   font: 12px sans-serif;
 }
 
@@ -637,9 +609,9 @@
 .cart-item-controls button {
   width: 28px;
   height: 28px;
-  border: 1px solid #ddd;
+  border: 1px solid #e8c8d6;
   background: #fff;
-  color: #111;
+  color: #87415e;
   font-size: 17px;
   cursor: pointer;
 }
@@ -656,7 +628,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #777;
+  color: #956b7c;
   text-decoration: underline;
   font: 10px sans-serif;
   cursor: pointer;
@@ -664,15 +636,15 @@
 
 .cart-drawer-footer {
   padding: 22px 25px 28px;
-  border-top: 1px solid #e8e8e8;
-  background: #fff;
+  border-top: 1px solid #f0dce4;
+  background: #fffafd;
 }
 
 .cart-total-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #111;
+  color: #321c28;
   font: 12px sans-serif;
 }
 
@@ -682,15 +654,15 @@
 
 .cart-note {
   margin: 12px 0 18px;
-  color: #777;
+  color: #956b7c;
   font: 10px/1.7 sans-serif;
 }
 
 .cart-checkout {
   width: 100%;
   min-height: 48px;
-  border: 1px solid #000;
-  background: #000;
+  border: 1px solid #bd6487;
+  background: #bd6487;
   color: #fff;
   font: 600 10px sans-serif;
   letter-spacing: 1.3px;
@@ -700,14 +672,14 @@
 
 .cart-checkout:hover {
   background: #fff;
-  color: #000;
+  color: #87415e;
 }
 
 body.cart-is-open {
   overflow: hidden;
 }
 
-/* Hide filtered items and closed panels */
+/* HIDDEN ELEMENTS */
 
 .shop-product-card[hidden],
 .shop-product-section[hidden],
@@ -717,12 +689,9 @@ body.cart-is-open {
   display: none !important;
 }
 
-/* =========================================
-   RESPONSIVE LAYOUT
-   ========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
-
   .shop-product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
@@ -732,11 +701,9 @@ body.cart-is-open {
     padding-left: 7%;
     padding-right: 7%;
   }
-
 }
 
 @media (max-width: 600px) {
-
   .shop-hero {
     min-height: 220px;
     padding: 42px 7%;
@@ -794,11 +761,7 @@ body.cart-is-open {
     font-size: 10px;
   }
 
-  .shop-search-panel {
-    width: calc(100% - 28px);
-    padding: 17px;
-  }
-
+  .shop-search-panel,
   .home-search-panel {
     width: calc(100% - 28px);
     padding: 17px;
@@ -900,11 +863,9 @@ body.cart-is-open {
   .cart-drawer-footer {
     padding: 19px;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .shop-product-card,
   .shop-add-button,
   .shop-toast,
@@ -913,5 +874,4 @@ body.cart-is-open {
   .cart-checkout {
     transition: none;
   }
-
 }
