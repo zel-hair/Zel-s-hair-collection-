@@ -1,285 +1,346 @@
-// ZEL'S HAIR COLLECTION — HOMEPAGE INTERACTIONS
-// Homepage navigation, search panel, reveals, vibe selector and reviews.
+
+/* =========================================================
+   ZEL'S HAIR COLLECTION — HOMEPAGE SCRIPT
+   Homepage navigation, search, reveals, carousels,
+   vibe selector and newsletter.
+========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-  // MOBILE NAVIGATION
+  /* =====================================================
+     MOBILE NAVIGATION
+  ===================================================== */
+
   const menuButton = document.querySelector('.menu-button');
   const mainNav = document.getElementById('mainNav');
-
-  const closeMenu = () => {
-    if (!menuButton || !mainNav) return;
-
-    mainNav.classList.remove('is-open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open menu');
-  };
 
   if (menuButton && mainNav) {
     menuButton.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('is-open');
 
+      menuButton.classList.toggle('is-open', isOpen);
       menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
     mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeMenu();
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('is-open');
+        menuButton.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
     });
 
     document.addEventListener('click', event => {
       if (
-        mainNav.classList.contains('is-open') &&
         !mainNav.contains(event.target) &&
         !menuButton.contains(event.target)
       ) {
-        closeMenu();
+        mainNav.classList.remove('is-open');
+        menuButton.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
       }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 760) closeMenu();
     });
   }
 
-  // HOMEPAGE SEARCH
+  /* =====================================================
+     HOMEPAGE SEARCH
+     Searches website sections and product collections.
+  ===================================================== */
+
   const searchToggle = document.getElementById('homeSearchToggle');
   const searchPanel = document.getElementById('homeSearchPanel');
   const searchForm = document.getElementById('homeSearchForm');
   const searchInput = document.getElementById('homeSearchInput');
   const searchFeedback = document.getElementById('homeSearchFeedback');
 
-  const closeSearch = () => {
-    if (!searchToggle || !searchPanel) return;
-
-    searchPanel.hidden = true;
-    searchToggle.setAttribute('aria-expanded', 'false');
-  };
-
   if (searchToggle && searchPanel) {
     searchToggle.addEventListener('click', () => {
-      const opening = searchPanel.hidden;
+      const isHidden =
+        searchPanel.hidden ||
+        getComputedStyle(searchPanel).display === 'none';
 
-      searchPanel.hidden = !opening;
-      searchToggle.setAttribute('aria-expanded', String(opening));
+      searchPanel.hidden = !isHidden;
+      searchToggle.setAttribute('aria-expanded', String(isHidden));
 
-      if (opening && searchInput) {
+      if (isHidden && searchInput) {
         searchInput.focus();
-      }
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeSearch();
-    });
-
-    document.addEventListener('click', event => {
-      if (
-        !searchPanel.hidden &&
-        !searchPanel.contains(event.target) &&
-        !searchToggle.contains(event.target)
-      ) {
-        closeSearch();
       }
     });
   }
 
-  if (searchForm && searchInput) {
+  function normalizeSearch(value) {
+    return value
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, ' ');
+  }
+
+  function routeSearch(query) {
+    const value = normalizeSearch(query);
+
+    if (!value) {
+      if (searchFeedback) {
+        searchFeedback.textContent = 'Please enter something to search.';
+      }
+      return;
+    }
+
+    const routes = [
+      {
+        keywords: [
+          'delivery',
+          'deliveries',
+          'shipping',
+          'delivery information',
+          'delivery charges'
+        ],
+        url: 'contact-delivery.html'
+      },
+      {
+        keywords: [
+          'appointment',
+          'appointments',
+          'booking',
+          'book appointment',
+          'styling appointment',
+          'installation'
+        ],
+        url: 'appointments.html'
+      },
+      {
+        keywords: [
+          'wholesale',
+          'bulk',
+          'bulk order',
+          'salon',
+          'vendor',
+          'vendors'
+        ],
+        url: 'wholesale.html'
+      },
+      {
+        keywords: [
+          'gallery',
+          'photos',
+          'videos',
+          'looks',
+          'inspiration'
+        ],
+        url: 'gallery.html'
+      },
+      {
+        keywords: [
+          'help',
+          'support',
+          'faq',
+          'faqs',
+          'question',
+          'questions',
+          'contact'
+        ],
+        url: 'help.html'
+      },
+      {
+        keywords: [
+          'review',
+          'reviews',
+          'customer reviews',
+          'testimonials'
+        ],
+        url: 'index.html#reviews'
+      }
+    ];
+
+    for (const route of routes) {
+      const match = route.keywords.some(keyword =>
+        value === keyword ||
+        value.includes(keyword)
+      );
+
+      if (match) {
+        window.location.href = route.url;
+        return;
+      }
+    }
+
+    // Product and collection searches go to the shop.
+    window.location.href =
+      `shop.html?search=${encodeURIComponent(query.trim())}`;
+  }
+
+  if (searchForm) {
     searchForm.addEventListener('submit', event => {
       event.preventDefault();
 
-      const query = searchInput.value.trim();
+      if (!searchInput) return;
 
-      if (!query) {
-        if (searchFeedback) {
-          searchFeedback.textContent = 'Enter a product or style to search.';
-        }
-
-        searchInput.focus();
-        return;
-      }
-
-      // Sends the search term to the shop page.
-      // The shop JavaScript must read this URL parameter.
-      window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
+      routeSearch(searchInput.value);
     });
   }
 
-  // SCROLL REVEALS
-  const revealTargets = document.querySelectorAll(
-    '.category-intro, .category-card, .vibe-content, .wholesale-heading, .wholesale-description, ' +
-    '.appointment-heading, .appointment-image, .appointment-content, .delivery-heading, ' +
-    '.delivery-step, .gallery-heading, .gallery-video, .reviews-heading, .newsletter-inner'
+  if (searchInput && searchFeedback) {
+    searchInput.addEventListener('input', () => {
+      searchFeedback.textContent = searchInput.value.trim()
+        ? 'Press Enter to search pages and products.'
+        : '';
+    });
+  }
+
+  /* =====================================================
+     SCROLL REVEALS
+  ===================================================== */
+
+  const revealElements = document.querySelectorAll(
+    '.reveal, .reveal-up, .reveal-left, .reveal-right'
   );
 
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -35px 0px'
-    });
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px'
+      }
+    );
 
-    revealTargets.forEach(element => {
-      element.classList.add('reveal-item');
+    revealElements.forEach(element => {
       revealObserver.observe(element);
     });
   } else {
-    revealTargets.forEach(element => {
+    revealElements.forEach(element => {
       element.classList.add('is-visible');
     });
   }
 
-  // WHAT'S YOUR VIBE?
-  const vibeOptions = document.querySelectorAll('.vibe-option');
-  const vibeMessage = document.getElementById('vibeMessage');
+  /* =====================================================
+     VIBE SELECTOR
+  ===================================================== */
 
-  const vibeMessages = {
-    waves: "Hi, Waves Girly! Zel's got you covered with some beautiful waves for your taste!",
-    pixie: "Hi, Pixie Cut Babe! Zel's got you covered with hair options to complement your style!",
-    straight: "Hi, Straight Doll! Sleek looks are always a statement. Zel's got something for your taste!",
-    curly: "Hi, Curly Hair Lady! Let's get those curls talking. Zel's got you covered!",
-    afro: "Hi, Afro Queen! Zel's got you covered with some beautiful hair options to complement your taste."
-  };
+  const vibeCards = document.querySelectorAll(
+    '.vibe-card, [data-vibe]'
+  );
 
-  if (vibeOptions.length && vibeMessage) {
-    vibeOptions.forEach(option => {
-      option.setAttribute('aria-pressed', 'false');
+  vibeCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const vibe = card.dataset.vibe ||
+        card.textContent.trim();
 
-      option.addEventListener('click', function () {
-        const message = vibeMessages[this.dataset.vibe];
-
-        if (!message) return;
-
-        vibeOptions.forEach(item => {
-          item.classList.remove('active');
-          item.setAttribute('aria-pressed', 'false');
-        });
-
-        this.classList.add('active');
-        this.setAttribute('aria-pressed', 'true');
-
-        vibeMessage.replaceChildren();
-
-        const messageText = document.createElement('span');
-        messageText.textContent = message;
-
-        const shopLink = document.createElement('a');
-        shopLink.href = '#shop';
-        shopLink.textContent = 'SHOP';
-
-        vibeMessage.append(
-          messageText,
-          document.createElement('br'),
-          document.createElement('br'),
-          document.createTextNode('Click on '),
-          shopLink,
-          document.createTextNode(' to explore hair!')
-        );
-
-        vibeMessage.classList.add('visible');
-      });
+      if (vibe) {
+        window.location.href =
+          `shop.html?search=${encodeURIComponent(vibe)}`;
+      }
     });
-  }
+  });
 
-  // WHOLESALE IMAGE CAROUSEL KEYBOARD SUPPORT
-  const wholesaleCarousel = document.querySelector('.wholesale-carousel');
+  /* =====================================================
+     WHOLESALE CAROUSEL — KEYBOARD SUPPORT
+  ===================================================== */
 
-  if (wholesaleCarousel) {
-    wholesaleCarousel.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+  const wholesaleTrack = document.querySelector('.wholesale-track');
+
+  if (wholesaleTrack) {
+    wholesaleTrack.setAttribute('tabindex', '0');
+
+    wholesaleTrack.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+        return;
+      }
 
       event.preventDefault();
 
-      const direction = event.key === 'ArrowRight' ? 1 : -1;
-
-      wholesaleCarousel.scrollBy({
-        left: direction * wholesaleCarousel.clientWidth * 0.78,
+      wholesaleTrack.scrollBy({
+        left: event.key === 'ArrowRight' ? 300 : -300,
         behavior: reducedMotion ? 'auto' : 'smooth'
       });
     });
   }
 
-  // CUSTOMER REVIEWS
-  const reviewTrack = document.querySelector('.reviews-track');
+  /* =====================================================
+     REVIEWS CAROUSEL
+  ===================================================== */
 
-  const reviewCards = reviewTrack
-    ? Array.from(reviewTrack.querySelectorAll('.review-card'))
-    : [];
+  const reviewsTrack = document.querySelector('.reviews-track');
+  const reviewPrev = document.querySelector(
+    '.reviews-prev, [data-reviews-prev]'
+  );
+  const reviewNext = document.querySelector(
+    '.reviews-next, [data-reviews-next]'
+  );
 
-  const previousReview = document.getElementById('prevReview');
-  const nextReview = document.getElementById('nextReview');
+  if (reviewsTrack) {
+    const scrollReviews = direction => {
+      const card = reviewsTrack.querySelector(
+        '.review-card, .review-slide'
+      );
 
-  let currentReview = 0;
+      const amount = card
+        ? card.getBoundingClientRect().width + 20
+        : 300;
 
-  function showReview(index) {
-    if (!reviewTrack || !reviewCards.length) return;
+      reviewsTrack.scrollBy({
+        left: direction * amount,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
+    };
 
-    currentReview = (index + reviewCards.length) % reviewCards.length;
+    if (reviewPrev) {
+      reviewPrev.addEventListener('click', () => {
+        scrollReviews(-1);
+      });
+    }
 
-    const offset =
-      reviewCards[currentReview].offsetLeft - reviewTrack.offsetLeft;
-
-    reviewTrack.style.transform = `translateX(-${offset}px)`;
-
-    reviewCards.forEach((card, cardIndex) => {
-      const isCurrent = cardIndex === currentReview;
-
-      card.setAttribute('aria-hidden', String(!isCurrent));
-
-      if (isCurrent) {
-        card.removeAttribute('inert');
-      } else {
-        card.setAttribute('inert', '');
-      }
-    });
+    if (reviewNext) {
+      reviewNext.addEventListener('click', () => {
+        scrollReviews(1);
+      });
+    }
   }
 
-  if (reviewTrack && reviewCards.length) {
-    previousReview?.addEventListener('click', () => {
-      showReview(currentReview - 1);
-    });
+  /* =====================================================
+     NEWSLETTER FEEDBACK
+  ===================================================== */
 
-    nextReview?.addEventListener('click', () => {
-      showReview(currentReview + 1);
-    });
-
-    showReview(0);
-
-    window.addEventListener('resize', () => {
-      showReview(currentReview);
-    });
-  }
-
-  // NEWSLETTER FRONT-END ACKNOWLEDGEMENT ONLY.
-  // No mailing-list service is connected yet.
-  const newsletterForm = document.getElementById('newsletterForm');
-  const newsletterFeedback = document.getElementById('newsletterFeedback');
+  const newsletterForm = document.querySelector(
+    '.newsletter-form, #newsletterForm'
+  );
 
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', event => {
       event.preventDefault();
 
-      if (!newsletterForm.checkValidity()) {
-        newsletterForm.reportValidity();
+      const emailInput = newsletterForm.querySelector(
+        'input[type="email"]'
+      );
+
+      const feedback = newsletterForm.querySelector(
+        '.newsletter-feedback, [data-newsletter-feedback]'
+      );
+
+      if (!emailInput || !emailInput.value.trim()) {
+        if (feedback) {
+          feedback.textContent = 'Please enter your email address.';
+        }
         return;
       }
 
-      if (newsletterFeedback) {
-        newsletterFeedback.textContent =
-          'Thank you for your interest! Newsletter sign-up will be available soon.';
+      if (feedback) {
+        feedback.textContent =
+          'Thank you for your interest in Zel’s Hair Collection!';
       }
 
       newsletterForm.reset();
     });
   }
+
 });
