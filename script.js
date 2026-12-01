@@ -1,14 +1,17 @@
 
 /* =========================================================
-   ZEL'S HAIR COLLECTION — HOMEPAGE SCRIPT
-   Homepage navigation, search, reveals, carousels,
+   ZEL'S HAIR COLLECTION — COMPLETE HOMEPAGE SCRIPT
+   Navigation, search, reveals, reviews, wholesale,
    vibe selector and newsletter.
 ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
+
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
+
+  const scrollBehavior = reducedMotion ? 'auto' : 'smooth';
 
   /* =====================================================
      MOBILE NAVIGATION
@@ -46,8 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =====================================================
-     HOMEPAGE SEARCH
-     Searches website sections and product collections.
+     HOMEPAGE SEARCH — OPEN, CLOSE AND ROUTE
   ===================================================== */
 
   const searchToggle = document.getElementById('homeSearchToggle');
@@ -56,20 +58,54 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('homeSearchInput');
   const searchFeedback = document.getElementById('homeSearchFeedback');
 
+  function closeHomeSearch() {
+    if (!searchPanel) return;
+
+    searchPanel.hidden = true;
+
+    if (searchToggle) {
+      searchToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  if (searchPanel) {
+    let closeButton = searchPanel.querySelector('.home-search-close');
+
+    if (!closeButton) {
+      closeButton = document.createElement('button');
+      closeButton.type = 'button';
+      closeButton.className = 'home-search-close';
+      closeButton.textContent = 'Close ×';
+      closeButton.setAttribute('aria-label', 'Close search');
+
+      searchPanel.prepend(closeButton);
+    }
+
+    closeButton.addEventListener('click', closeHomeSearch);
+  }
+
   if (searchToggle && searchPanel) {
     searchToggle.addEventListener('click', () => {
-      const isHidden =
-        searchPanel.hidden ||
-        getComputedStyle(searchPanel).display === 'none';
+      const willOpen = searchPanel.hidden;
 
-      searchPanel.hidden = !isHidden;
-      searchToggle.setAttribute('aria-expanded', String(isHidden));
+      searchPanel.hidden = !willOpen;
+      searchToggle.setAttribute('aria-expanded', String(willOpen));
 
-      if (isHidden && searchInput) {
+      if (willOpen && searchInput) {
         searchInput.focus();
       }
     });
   }
+
+  document.addEventListener('keydown', event => {
+    if (
+      event.key === 'Escape' &&
+      searchPanel &&
+      !searchPanel.hidden
+    ) {
+      closeHomeSearch();
+    }
+  });
 
   function normalizeSearch(value) {
     return value
@@ -91,13 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const routes = [
       {
-        keywords: [
-          'delivery',
-          'deliveries',
-          'shipping',
-          'delivery information',
-          'delivery charges'
-        ],
+        keywords: ['delivery', 'deliveries', 'shipping'],
         url: 'contact-delivery.html'
       },
       {
@@ -106,68 +136,36 @@ document.addEventListener('DOMContentLoaded', () => {
           'appointments',
           'booking',
           'book appointment',
-          'styling appointment',
+          'styling',
           'installation'
         ],
         url: 'appointments.html'
       },
       {
-        keywords: [
-          'wholesale',
-          'bulk',
-          'bulk order',
-          'salon',
-          'vendor',
-          'vendors'
-        ],
+        keywords: ['wholesale', 'bulk', 'salon', 'vendor', 'vendors'],
         url: 'wholesale.html'
       },
       {
-        keywords: [
-          'gallery',
-          'photos',
-          'videos',
-          'looks',
-          'inspiration'
-        ],
+        keywords: ['gallery', 'photos', 'videos', 'inspiration'],
         url: 'gallery.html'
       },
       {
-        keywords: [
-          'help',
-          'support',
-          'faq',
-          'faqs',
-          'question',
-          'questions',
-          'contact'
-        ],
+        keywords: ['help', 'support', 'faq', 'faqs', 'question', 'contact'],
         url: 'help.html'
       },
       {
-        keywords: [
-          'review',
-          'reviews',
-          'customer reviews',
-          'testimonials'
-        ],
+        keywords: ['review', 'reviews', 'testimonials'],
         url: 'index.html#reviews'
       }
     ];
 
     for (const route of routes) {
-      const match = route.keywords.some(keyword =>
-        value === keyword ||
-        value.includes(keyword)
-      );
-
-      if (match) {
+      if (route.keywords.some(keyword => value.includes(keyword))) {
         window.location.href = route.url;
         return;
       }
     }
 
-    // Product and collection searches go to the shop.
     window.location.href =
       `shop.html?search=${encodeURIComponent(query.trim())}`;
   }
@@ -176,9 +174,9 @@ document.addEventListener('DOMContentLoaded', () => {
     searchForm.addEventListener('submit', event => {
       event.preventDefault();
 
-      if (!searchInput) return;
-
-      routeSearch(searchInput.value);
+      if (searchInput) {
+        routeSearch(searchInput.value);
+      }
     });
   }
 
@@ -191,11 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =====================================================
-     SCROLL REVEALS
+     SCROLL REVEALS — RESTORED
   ===================================================== */
 
   const revealElements = document.querySelectorAll(
-    '.reveal, .reveal-up, .reveal-left, .reveal-right'
+    '.scroll-reveal, .reveal, .reveal-up, .reveal-left, .reveal-right'
   );
 
   if ('IntersectionObserver' in window && !reducedMotion) {
@@ -209,8 +207,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -35px 0px'
+        threshold: 0.10,
+        rootMargin: '0px 0px -40px 0px'
       }
     );
 
@@ -227,19 +225,28 @@ document.addEventListener('DOMContentLoaded', () => {
      VIBE SELECTOR
   ===================================================== */
 
-  const vibeCards = document.querySelectorAll(
-    '.vibe-card, [data-vibe]'
-  );
+  const vibeOptions = document.querySelectorAll('.vibe-option');
+  const vibeMessage = document.getElementById('vibeMessage');
 
-  vibeCards.forEach(card => {
-    card.addEventListener('click', () => {
-      const vibe = card.dataset.vibe ||
-        card.textContent.trim();
+  vibeOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      const vibe = option.dataset.vibe;
 
-      if (vibe) {
-        window.location.href =
-          `shop.html?search=${encodeURIComponent(vibe)}`;
+      vibeOptions.forEach(item => {
+        item.setAttribute('aria-pressed', 'false');
+        item.classList.remove('is-selected');
+      });
+
+      option.setAttribute('aria-pressed', 'true');
+      option.classList.add('is-selected');
+
+      if (vibeMessage) {
+        vibeMessage.textContent =
+          `Let's find something for your ${option.querySelector('.vibe-name')?.textContent || vibe} style.`;
       }
+
+      window.location.href =
+        `shop.html?search=${encodeURIComponent(vibe)}`;
     });
   });
 
@@ -247,62 +254,64 @@ document.addEventListener('DOMContentLoaded', () => {
      WHOLESALE CAROUSEL — KEYBOARD SUPPORT
   ===================================================== */
 
+  const wholesaleCarousel = document.querySelector('.wholesale-carousel');
   const wholesaleTrack = document.querySelector('.wholesale-track');
 
-  if (wholesaleTrack) {
-    wholesaleTrack.setAttribute('tabindex', '0');
-
-    wholesaleTrack.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
-        return;
-      }
+  if (wholesaleCarousel && wholesaleTrack) {
+    wholesaleCarousel.addEventListener('keydown', event => {
+      if (
+        event.key !== 'ArrowRight' &&
+        event.key !== 'ArrowLeft'
+      ) return;
 
       event.preventDefault();
 
       wholesaleTrack.scrollBy({
         left: event.key === 'ArrowRight' ? 300 : -300,
-        behavior: reducedMotion ? 'auto' : 'smooth'
+        behavior: scrollBehavior
       });
     });
   }
 
   /* =====================================================
-     REVIEWS CAROUSEL
+     REVIEWS CAROUSEL — CORRECT HTML SELECTORS
   ===================================================== */
 
+  const reviewsViewport = document.querySelector('.reviews-viewport');
   const reviewsTrack = document.querySelector('.reviews-track');
-  const reviewPrev = document.querySelector(
-    '.reviews-prev, [data-reviews-prev]'
-  );
-  const reviewNext = document.querySelector(
-    '.reviews-next, [data-reviews-next]'
-  );
+  const previousReview = document.getElementById('prevReview');
+  const nextReview = document.getElementById('nextReview');
 
-  if (reviewsTrack) {
-    const scrollReviews = direction => {
-      const card = reviewsTrack.querySelector(
-        '.review-card, .review-slide'
-      );
+  if (reviewsViewport && reviewsTrack) {
 
-      const amount = card
-        ? card.getBoundingClientRect().width + 20
-        : 300;
+    function moveReview(direction) {
+      const reviewCard = reviewsTrack.querySelector('.review-card');
 
-      reviewsTrack.scrollBy({
-        left: direction * amount,
-        behavior: reducedMotion ? 'auto' : 'smooth'
-      });
-    };
+      if (!reviewCard) return;
 
-    if (reviewPrev) {
-      reviewPrev.addEventListener('click', () => {
-        scrollReviews(-1);
+      const cardWidth = reviewCard.getBoundingClientRect().width;
+      const trackStyle = getComputedStyle(reviewsTrack);
+
+      const gap =
+        parseFloat(trackStyle.columnGap) ||
+        parseFloat(trackStyle.gap) ||
+        20;
+
+      reviewsViewport.scrollBy({
+        left: direction * (cardWidth + gap),
+        behavior: scrollBehavior
       });
     }
 
-    if (reviewNext) {
-      reviewNext.addEventListener('click', () => {
-        scrollReviews(1);
+    if (previousReview) {
+      previousReview.addEventListener('click', () => {
+        moveReview(-1);
+      });
+    }
+
+    if (nextReview) {
+      nextReview.addEventListener('click', () => {
+        moveReview(1);
       });
     }
   }
@@ -311,31 +320,25 @@ document.addEventListener('DOMContentLoaded', () => {
      NEWSLETTER FEEDBACK
   ===================================================== */
 
-  const newsletterForm = document.querySelector(
-    '.newsletter-form, #newsletterForm'
-  );
+  const newsletterForm = document.getElementById('newsletterForm');
+  const newsletterFeedback = document.getElementById('newsletterFeedback');
 
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', event => {
       event.preventDefault();
 
-      const emailInput = newsletterForm.querySelector(
-        'input[type="email"]'
-      );
-
-      const feedback = newsletterForm.querySelector(
-        '.newsletter-feedback, [data-newsletter-feedback]'
-      );
+      const emailInput = document.getElementById('newsletterEmail');
 
       if (!emailInput || !emailInput.value.trim()) {
-        if (feedback) {
-          feedback.textContent = 'Please enter your email address.';
+        if (newsletterFeedback) {
+          newsletterFeedback.textContent =
+            'Please enter your email address.';
         }
         return;
       }
 
-      if (feedback) {
-        feedback.textContent =
+      if (newsletterFeedback) {
+        newsletterFeedback.textContent =
           'Thank you for your interest in Zel’s Hair Collection!';
       }
 
