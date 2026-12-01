@@ -398,54 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
     searchInput.focus();
   });
 
-  // HOMEPAGE SEARCH
-  const homeSearchToggle = document.getElementById('homeSearchToggle');
-  const homeSearchPanel = document.getElementById('homeSearchPanel');
-  const homeSearchInput = document.getElementById('homeSearchInput');
-  const homeSearchForm = document.getElementById('homeSearchForm');
-  const homeSearchSubmit = document.getElementById('homeSearchSubmit');
-
-  function submitHomeSearch() {
-    const query = homeSearchInput?.value.trim();
-
-    if (!query) {
-      homeSearchInput?.focus();
-      return;
-    }
-
-    window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
-  }
-
-  homeSearchToggle?.addEventListener('click', () => {
-    if (!homeSearchPanel) return;
-
-    const opening = homeSearchPanel.hidden;
-
-    homeSearchPanel.hidden = !opening;
-    homeSearchToggle.setAttribute('aria-expanded', String(opening));
-
-    if (opening) {
-      homeSearchInput?.focus();
-    }
-  });
-
-  homeSearchForm?.addEventListener('submit', event => {
-    event.preventDefault();
-    submitHomeSearch();
-  });
-
-  // Fallback for a standalone submit button
-  if (!homeSearchForm) {
-    homeSearchSubmit?.addEventListener('click', submitHomeSearch);
-
-    homeSearchInput?.addEventListener('keydown', event => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        submitHomeSearch();
-      }
-    });
-  }
-
+  
   // OPEN SHOP SEARCH WHEN ARRIVING FROM HOMEPAGE
   const params = new URLSearchParams(window.location.search);
   const initialSearch = params.get('search');
