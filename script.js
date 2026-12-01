@@ -221,34 +221,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* =====================================================
-     VIBE SELECTOR
-  ===================================================== */
+  // WHAT'S YOUR VIBE — PERSONALIZED MESSAGES
+const vibeOptions = document.querySelectorAll('.vibe-option');
+const vibeMessage = document.getElementById('vibeMessage');
 
-  const vibeOptions = document.querySelectorAll('.vibe-option');
-  const vibeMessage = document.getElementById('vibeMessage');
+const vibeMessages = {
+  waves: "Hi, Waves Girly! Zel's got you covered with beautiful waves for your next look.",
+  pixie: "Hi, Pixie Cut Babe! We've got something for your taste.",
+  straight: "Hi, Straight Doll! Sleek looks are always a statement. Zel's got you covered!",
+  curly: "Hi, Curly Hair Lady! Let's get those curls talking.",
+  afro: "Hi, Afro Queen! Zel's got you covered with beautiful hair options to complement your taste."
+};
 
-  vibeOptions.forEach(option => {
-    option.addEventListener('click', () => {
-      const vibe = option.dataset.vibe;
+vibeOptions.forEach(option => {
+  option.addEventListener('click', () => {
+    const selectedVibe = option.dataset.vibe;
+    const message = vibeMessages[selectedVibe];
 
-      vibeOptions.forEach(item => {
-        item.setAttribute('aria-pressed', 'false');
-        item.classList.remove('is-selected');
-      });
+    if (!message || !vibeMessage) return;
 
-      option.setAttribute('aria-pressed', 'true');
-      option.classList.add('is-selected');
-
-      if (vibeMessage) {
-        vibeMessage.textContent =
-          `Let's find something for your ${option.querySelector('.vibe-name')?.textContent || vibe} style.`;
-      }
-
-      window.location.href =
-        `shop.html?search=${encodeURIComponent(vibe)}`;
+    vibeOptions.forEach(button => {
+      button.classList.remove('active', 'is-active');
+      button.setAttribute('aria-pressed', 'false');
     });
+
+    option.classList.add('active');
+    option.setAttribute('aria-pressed', 'true');
+
+    vibeMessage.innerHTML = `
+      <p>${message}</p>
+      <a href="shop.html">Click on SHOP to explore hair!</a>
+    `;
   });
+});
 
   /* =====================================================
      WHOLESALE CAROUSEL — KEYBOARD SUPPORT
