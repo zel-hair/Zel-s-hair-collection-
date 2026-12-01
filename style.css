@@ -2570,6 +2570,41 @@ body.cart-is-open {
   }
 }
 
+/* SHOPPING BAG — CORRECT COUNT POSITION */
+
+.cart-button {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.cart-button .shop-cart-count {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  z-index: 10 !important;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+
+  border-radius: 50%;
+  background: #171717;
+  color: #fff;
+
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+
 
 
 
