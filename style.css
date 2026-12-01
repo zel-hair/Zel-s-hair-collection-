@@ -2262,6 +2262,314 @@ body.cart-is-open {
   }
 }
 
+/* =====================================================
+   ZEL'S HAIR COLLECTION — SEARCH & CART FINAL POLISH
+===================================================== */
+
+/* HOMEPAGE SEARCH */
+
+.home-search-panel {
+  position: relative;
+  z-index: 1001;
+  width: min(620px, calc(100% - 36px));
+  margin: 12px auto 24px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 3px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.055);
+}
+
+.home-search-panel[hidden] {
+  display: none !important;
+}
+
+.home-search-panel form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-search-panel input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid #dcdcdc;
+  border-radius: 0;
+  background: transparent;
+  color: #171717;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.home-search-panel input:focus {
+  border-bottom-color: #171717;
+}
+
+.home-search-panel button {
+  min-height: 43px;
+  padding: 0 20px;
+  border: 1px solid #171717;
+  border-radius: 2px;
+  background: #171717;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home-search-panel button:hover {
+  background: #fff;
+  color: #171717;
+}
+
+.home-search-feedback {
+  min-height: 15px;
+  margin-top: 10px;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* SHOP SEARCH */
+
+.shop-search-panel {
+  max-width: 680px;
+  margin: 15px auto 25px;
+}
+
+.shop-search-panel input {
+  outline: none;
+}
+
+.shop-search-panel input:focus {
+  border-color: #171717;
+}
+
+/* CART BACKDROP */
+
+.cart-backdrop {
+  z-index: 10000;
+}
+
+/* CART DRAWER */
+
+.cart-drawer {
+  z-index: 10001;
+  width: min(410px, 100%);
+  height: min(760px, 100dvh);
+  max-height: 100dvh;
+  top: 50%;
+  right: 0;
+  transform: translate(105%, -50%);
+  border-radius: 3px 0 0 3px;
+  background: #fff;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.09);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cart-drawer.is-open {
+  transform: translate(0, -50%);
+}
+
+.cart-drawer-header {
+  flex: 0 0 auto;
+  padding: 20px 22px 15px;
+  border-bottom: 1px solid #ededed;
+}
+
+.cart-drawer-header h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.cart-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 22px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ededed;
+}
+
+.cart-item:last-child {
+  border-bottom: 0;
+}
+
+.cart-item-name {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cart-item-price {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 9px;
+}
+
+.cart-item-controls button {
+  width: 27px;
+  height: 27px;
+  border: 1px solid #dedede;
+  background: #fff;
+  color: #171717;
+  cursor: pointer;
+}
+
+.cart-item-controls button:hover {
+  border-color: #171717;
+}
+
+.cart-item-quantity {
+  min-width: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.cart-item-remove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-item-total {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* CART FOOTER */
+
+.cart-drawer-footer {
+  flex: 0 0 auto;
+  padding: 15px 22px 20px;
+  border-top: 1px solid #ededed;
+  background: #fff;
+}
+
+.cart-subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+  font-size: 13px;
+}
+
+.cart-subtotal-row strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#cartCheckout {
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid #171717;
+  border-radius: 2px;
+  background: #171717;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+#cartCheckout:hover {
+  background: #fff;
+  color: #171717;
+}
+
+/* HIDE FLOATING BUTTONS WHILE CART IS OPEN */
+
+body.cart-is-open .zels-floating-tools,
+body.cart-is-open .zels-ai-panel {
+  display: none !important;
+}
+
+/* PREVENT BACKGROUND SCROLL */
+
+body.cart-is-open {
+  overflow: hidden;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .home-search-panel {
+    width: calc(100% - 30px);
+    padding: 16px;
+    margin: 10px auto 20px;
+  }
+
+  .home-search-panel form {
+    gap: 8px;
+  }
+
+  .home-search-panel input {
+    font-size: 13px;
+  }
+
+  .home-search-panel button {
+    padding: 0 14px;
+    font-size: 11px;
+  }
+
+  .cart-drawer {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    top: 0;
+    right: 0;
+    border-radius: 0;
+    transform: translateX(105%);
+  }
+
+  .cart-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .cart-drawer-header {
+    padding: 19px 18px 14px;
+  }
+
+  .cart-items {
+    padding: 4px 18px;
+  }
+
+  .cart-drawer-footer {
+    padding: 14px 18px 18px;
+  }
+}
+
 
 
 
